@@ -9,6 +9,31 @@
     <p>Gives the project the Commit tab and a branch tree beside the Log, switches and creates branches, merges, cherry-picks and reverts with the IDE's own conflict windows, and makes labels and shelves, fetches and updates. Those, check-in and adding new files go through this plugin; undo and everything else that writes
     stay with the official Unity Version Control plugin, which it needs, together with the <code>cm</code> client.</p>
   ]]></description>
+  <change-notes><![CDATA[
+    <p><b>0.5.0</b></p>
+    <ul>
+      <li>Fetch reads the newest history from the server; the branch button shows how many changesets are not in the workspace yet.</li>
+      <li>Rider's own Update Project works. Files changed on both sides are shelved, updated and merged back; an update that would lose something is refused.</li>
+    </ul>
+    <p><b>0.4.0</b></p>
+    <ul>
+      <li>Merge, cherry-pick and revert, with the IDE's own window for conflicts.</li>
+      <li>Labels, and shelves on the server.</li>
+    </ul>
+    <p><b>0.3.0</b></p>
+    <ul>
+      <li>Branch tree beside the Log, branch button in the main toolbar, switching and new branches.</li>
+    </ul>
+    <p><b>0.2.0</b></p>
+    <ul>
+      <li>Show History of files and folders, through renames.</li>
+      <li>The Commit tab instead of the check-in dialog.</li>
+    </ul>
+    <p><b>0.1.0</b></p>
+    <ul>
+      <li>The Log: commit graph, filters, changed files and diffs.</li>
+    </ul>
+  ]]></change-notes>
   <idea-version since-build="263"/>
   <dependencies>
     <plugin id="com.intellij.modules.platform"/>

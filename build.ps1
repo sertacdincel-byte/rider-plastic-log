@@ -2,14 +2,16 @@
 # The core is compiled without Rider's jars on purpose: it has to stay usable from the command line.
 # With -Workspace it also checks the core and the Log provider against a real Plastic workspace; that only reads.
 # With -TestWorkspace it adds and checks in files, creates branches, labels and shelves and merges there, through a windowless Rider; it only accepts a repository "plasticlog-test-..." on the local server.
-# Usage: ./build.ps1 [-RiderHome <path>] [-OfficialPlugin <path>] [-Workspace <Plastic workspace>] [-TestWorkspace <workspace of a throwaway repository> [-TestPart commit|history|branches|merges|shelves|menus|updates]] [-Jdeps <path to jdeps.exe>]
+# With -RepositoryUrl it also writes updatePlugins.xml for a custom plugin repository hosted at that URL.
+# Usage: ./build.ps1 [-RiderHome <path>] [-RepositoryUrl https://host/path] [-OfficialPlugin <path>] [-Workspace <Plastic workspace>] [-TestWorkspace <workspace of a throwaway repository> [-TestPart commit|history|branches|merges|shelves|menus|updates]] [-Jdeps <path to jdeps.exe>]
 param(
     [string]$RiderHome = "$env:LOCALAPPDATA\Programs\Rider",
     [string]$OfficialPlugin = "$env:APPDATA\JetBrains\Rider2026.3\plugins\unity-version-control",
     [string]$Workspace,
     [string]$TestWorkspace,
     [ValidateSet('all', 'commit', 'history', 'branches', 'merges', 'shelves', 'menus', 'updates')][string]$TestPart = 'all',
-    [string]$Jdeps
+    [string]$Jdeps,
+    [string]$RepositoryUrl
 )
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
@@ -114,3 +116,25 @@ if ($TestWorkspace) {
     if (-not (Test-Path $report) -or (Get-Content $report -Tail 1) -ne 'OK') { throw 'the plugin found problems inside Rider' }
 }
 Write-Host "Built $zipPath"
+
+if ($RepositoryUrl) {
+    $info = $descriptor.'idea-plugin'
+    $zipName = Split-Path $zipPath -Leaf
+    $base = $RepositoryUrl.TrimEnd('/')
+    $esc = { param($s) [Security.SecurityElement]::Escape($s) }
+    $repo = @"
+<?xml version="1.0" encoding="UTF-8"?>
+<plugins>
+  <plugin id="$(& $esc $info.id)" url="$(& $esc "$base/$zipName")" version="$(& $esc $version)">
+    <idea-version since-build="$(& $esc $info.'idea-version'.'since-build')"/>
+    <name>$(& $esc $info.name)</name>
+    <vendor>$(& $esc $info.vendor)</vendor>
+    <description><![CDATA[$($info.description.'#cdata-section')]]></description>
+    <change-notes><![CDATA[$($info.'change-notes'.'#cdata-section')]]></change-notes>
+  </plugin>
+</plugins>
+"@
+    $repoPath = Join-Path $dist 'updatePlugins.xml'
+    [IO.File]::WriteAllText($repoPath, $repo, (New-Object Text.UTF8Encoding $false))
+    Write-Host "Wrote $repoPath -> upload it next to $zipName at $base/"
+}

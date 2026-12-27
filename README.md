@@ -1,5 +1,7 @@
 # Plastic Log
 
+[Türkçe](README.tr.md)
+
 Makes a Unity Version Control (Plastic SCM) project look and work like a Git project in Rider:
 
 - **Log**: commit graph, branch/user/date/text/path filters, the files of a changeset and their diffs.
@@ -13,10 +15,25 @@ It works next to the official Unity Version Control plugin and needs it. Local c
 
 ## Install
 
-1. `./build.ps1`
-2. Rider: Settings > Plugins > gear > Install Plugin from Disk, choose `build/distributions/PlasticLog-<version>.zip`, restart.
+Needs Rider 2026.3 (build 263) or later, the official **Unity Version Control** plugin (Marketplace) and the `cm` client that comes with Unity Version Control. Tested on Windows only.
 
-The official plugin has to be installed, and the workspace mapped to "Unity Version Control" under Settings > Version Control > Directory Mappings.
+### From the plugin repository (recommended)
+
+Updates arrive automatically through the IDE.
+
+1. Rider → **Settings → Plugins → ⚙ → Manage Plugin Repositories… → +**, then add:
+   ```
+   https://github.com/sertacdincel-byte/rider-plastic-log/releases/latest/download/updatePlugins.xml
+   ```
+2. Search for *Plastic Log* in the **Marketplace** tab → **Install** → restart Rider.
+3. Map the workspace to "Unity Version Control" under **Settings → Version Control → Directory Mappings**, if it is not yet.
+
+### From disk
+
+1. Download `PlasticLog-<version>.zip` from [Releases](https://github.com/sertacdincel-byte/rider-plastic-log/releases). Do not unzip it.
+2. **Settings → Plugins → ⚙ → Install Plugin from Disk…** → pick the zip → restart.
+
+Updates do not arrive automatically this way.
 
 ## Good to know
 
@@ -63,6 +80,15 @@ The official plugin has to be installed, and the workspace mapped to "Unity Vers
 - cm refuses a merge beside local edits unless `MergeWithPendingChanges` is on. The plugin does not touch your `client.conf`: it hands that one command a copy with the option on and without sign-in data.
 - Shelving takes the files out of the workspace only after the shelve on the server was compared with them. Bringing a shelve back is a merge like the others; the shelve stays until it is deleted.
 - `cm label create` moves a label that already exists without a word, so names are looked up first.
+
+## Build
+
+```powershell
+./build.ps1      # run the tests, build build/distributions/PlasticLog-<ver>.zip
+./release.ps1    # GitHub release with the zip and updatePlugins.xml
+```
+
+The build compiles with Rider's own JBR against its `lib` folder, without Gradle, and needs the official plugin installed. `release.ps1` takes the version from `plugin.xml` and the notes from `CHANGELOG.md`; it stops on uncommitted changes or an existing tag.
 
 ## Checks
 
