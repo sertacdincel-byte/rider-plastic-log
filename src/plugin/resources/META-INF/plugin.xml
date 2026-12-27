@@ -1,0 +1,75 @@
+<idea-plugin require-restart="true">
+  <id>com.bytelab.plasticlog</id>
+  <name>Plastic Log</name>
+  <version>0.5.0</version>
+  <vendor>Bytelab</vendor>
+  <description><![CDATA[
+    <p>Shows the history of a Unity Version Control (Plastic SCM) repository in the IDE's own Log, the way Git history is shown:
+    commit graph, branch, user, date, text and path filters, the files of each changeset and their diffs, and the history of files and folders.</p>
+    <p>Gives the project the Commit tab and a branch tree beside the Log, switches and creates branches, merges, cherry-picks and reverts with the IDE's own conflict windows, and makes labels and shelves, fetches and updates. Those, check-in and adding new files go through this plugin; undo and everything else that writes
+    stay with the official Unity Version Control plugin, which it needs, together with the <code>cm</code> client.</p>
+  ]]></description>
+  <idea-version since-build="263"/>
+  <dependencies>
+    <plugin id="com.intellij.modules.platform"/>
+    <plugin id="com.unity.versioncontrol"/>
+    <module name="intellij.platform.core"/>
+    <module name="intellij.platform.vcs"/>
+    <module name="intellij.platform.vcs.core"/>
+    <module name="intellij.platform.vcs.shared"/>
+    <module name="intellij.platform.vcs.impl"/>
+    <module name="intellij.platform.vcs.impl.shared"/>
+    <module name="intellij.platform.vcs.log"/>
+    <module name="intellij.platform.vcs.log.graph"/>
+    <module name="intellij.platform.vcs.log.impl"/>
+    <module name="intellij.platform.vcs.dvcs"/>
+    <module name="intellij.platform.vcs.dvcs.impl"/>
+  </dependencies>
+  <extensions defaultExtensionNs="com.intellij">
+    <logProvider implementation="com.bytelab.plasticlog.PlasticLogProvider"/>
+    <customVcsLogUiFactoryProvider implementation="com.bytelab.plasticlog.BranchLog"/>
+    <cherryPicker implementation="com.bytelab.plasticlog.PlasticCherryPicker"/>
+    <vcsLogFileHistoryHandler implementation="com.bytelab.plasticlog.PlasticHistoryHandler"/>
+  </extensions>
+  <actions>
+    <action id="PlasticLog.BranchWidget" class="com.bytelab.plasticlog.BranchActions$Widget" text="Plastic Branches" description="Switch branches or create one">
+      <add-to-group group-id="MainToolbarVCSGroup" anchor="last"/>
+    </action>
+    <action id="PlasticLog.Update" class="com.bytelab.plasticlog.BranchActions$Update" text="Update Project" description="Bring the workspace to the newest changeset of its branch" icon="AllIcons.Actions.CheckOut" use-shortcut-of="Vcs.UpdateProject">
+      <add-to-group group-id="MainToolbarVCSGroup" anchor="last"/>
+    </action>
+    <action id="PlasticLog.Fetch" class="com.bytelab.plasticlog.BranchActions$Fetch" text="Fetch" description="Read the newest history from the server without changing any file" icon="AllIcons.Vcs.Fetch">
+      <add-to-group group-id="Plastic.Menu" anchor="first"/>
+    </action>
+    <action id="PlasticLog.NewBranch" class="com.bytelab.plasticlog.BranchActions$Create" text="New Branch..." icon="AllIcons.General.Add">
+      <add-to-group group-id="Plastic.Menu" anchor="first"/>
+    </action>
+    <action id="PlasticLog.Branches" class="com.bytelab.plasticlog.BranchActions$Popup" text="Branches..." icon="AllIcons.Vcs.Branch" use-shortcut-of="Git.Branches">
+      <add-to-group group-id="Plastic.Menu" anchor="first"/>
+    </action>
+    <action id="PlasticLog.NewBranchFromCommit" class="com.bytelab.plasticlog.BranchActions$CreateFromCommit" text="New Branch from This Changeset..." icon="AllIcons.Vcs.Branch">
+      <add-to-group group-id="Vcs.Log.ContextMenu" anchor="last"/>
+    </action>
+    <action id="PlasticLog.Revert" class="com.bytelab.plasticlog.MergeActions$Revert" text="Revert Changeset" description="Bring the opposite of this changeset into the workspace" icon="AllIcons.Actions.Rollback">
+      <add-to-group group-id="Vcs.Log.ContextMenu" anchor="last"/>
+    </action>
+    <action id="PlasticLog.NewLabel" class="com.bytelab.plasticlog.MergeActions$Label" text="New Label..." description="Give this changeset a label" icon="AllIcons.Nodes.Tag">
+      <add-to-group group-id="Vcs.Log.ContextMenu" anchor="last"/>
+    </action>
+    <action id="PlasticLog.ResolveConflicts" class="com.bytelab.plasticlog.MergeActions$Resolve" text="Resolve Conflicts..." description="Open the files of the running merge that are still in conflict">
+      <add-to-group group-id="Plastic.Menu" anchor="last"/>
+    </action>
+    <action id="PlasticLog.AbortMerge" class="com.bytelab.plasticlog.MergeActions$Abort" text="Abort Merge..." description="Take the running merge, cherry-pick or revert out of the workspace">
+      <add-to-group group-id="Plastic.Menu" anchor="last"/>
+    </action>
+    <action id="PlasticLog.Shelves" class="com.bytelab.plasticlog.MergeActions$ShelveList" text="Shelves on Server..." description="Bring back or delete shelved changes">
+      <add-to-group group-id="Plastic.Menu" anchor="last"/>
+    </action>
+    <action id="PlasticLog.Shelve" class="com.bytelab.plasticlog.MergeActions$Shelve" text="Shelve on Server..." description="Keep the selected changes on the Plastic server and take them out of the workspace">
+      <add-to-group group-id="ChangesViewPopupMenu" anchor="last"/>
+    </action>
+  </actions>
+  <applicationListeners>
+    <listener class="com.bytelab.plasticlog.CommitTab" topic="com.intellij.ide.AppLifecycleListener"/>
+  </applicationListeners>
+</idea-plugin>

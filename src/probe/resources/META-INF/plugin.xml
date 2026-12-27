@@ -1,0 +1,23 @@
+<idea-plugin>
+  <id>com.bytelab.plasticlog.probe</id>
+  <name>Plastic Log Probe</name>
+  <version>1</version>
+  <vendor>Bytelab</vendor>
+  <description>Tries Plastic Log inside a windowless Rider. Never part of the distribution.</description>
+  <idea-version since-build="263"/>
+  <dependencies>
+    <plugin id="com.intellij.modules.platform"/>
+    <plugin id="com.unity.versioncontrol"/>
+    <plugin id="com.bytelab.plasticlog"/>
+    <module name="intellij.platform.vcs"/>
+    <module name="intellij.platform.vcs.core"/>
+    <module name="intellij.platform.vcs.shared"/>
+    <module name="intellij.platform.vcs.impl"/>
+    <module name="intellij.platform.vcs.impl.shared"/>
+    <module name="intellij.platform.vcs.log"/>
+    <module name="intellij.platform.vcs.log.impl"/>
+  </dependencies>
+  <extensions defaultExtensionNs="com.intellij">
+    <appStarter id="plasticlogProbe" implementation="com.bytelab.plasticlog.probe.Probe"/>
+  </extensions>
+</idea-plugin>
