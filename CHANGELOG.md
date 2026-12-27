@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1 — 2026-12-28
+
+- New plugin icon, in the same style as the other Bytelab plugins.
+- Clearer description, with links to the documentation.
+
 ## 0.5.0 — 2026-12-27
 
 First public release.

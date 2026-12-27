@@ -1,15 +1,28 @@
-<idea-plugin require-restart="true">
+<idea-plugin url="https://github.com/sertacdincel-byte/rider-plastic-log" require-restart="true">
   <id>com.bytelab.plasticlog</id>
   <name>Plastic Log</name>
-  <version>0.5.0</version>
+  <version>0.5.1</version>
   <vendor>Bytelab</vendor>
   <description><![CDATA[
-    <p>Shows the history of a Unity Version Control (Plastic SCM) repository in the IDE's own Log, the way Git history is shown:
-    commit graph, branch, user, date, text and path filters, the files of each changeset and their diffs, and the history of files and folders.</p>
-    <p>Gives the project the Commit tab and a branch tree beside the Log, switches and creates branches, merges, cherry-picks and reverts with the IDE's own conflict windows, and makes labels and shelves, fetches and updates. Those, check-in and adding new files go through this plugin; undo and everything else that writes
-    stay with the official Unity Version Control plugin, which it needs, together with the <code>cm</code> client.</p>
+    <p>Work with Unity Version Control (Plastic SCM) in Rider the way you work with Git: Log, history, Commit tab, branches, merge, shelves, fetch and update.</p>
+    <ul>
+      <li><b>Log:</b> commit graph with branch, user, date, text and path filters, and the files and diffs of each changeset.</li>
+      <li><b>Show History</b> of files and folders, followed through renames.</li>
+      <li><b>Commit tab:</b> tick files, write the message, commit.</li>
+      <li><b>Branches:</b> a tree beside the Log and a button in the toolbar, to switch and create branches.</li>
+      <li><b>Fetch and Update Project,</b> with the number of incoming changesets on the branch button.</li>
+      <li><b>Merge, cherry-pick, revert, labels and shelves,</b> with the IDE's own window for conflicts.</li>
+    </ul>
+    <p><b>Getting started:</b> Open the <b>Log</b>. If it is empty, map the project folder to "Unity Version Control" under Settings, Version Control, Directory Mappings.</p>
+    <p><b>Requirements:</b> The official <b>Unity Version Control</b> plugin and the <code>cm</code> client. Undo and everything not listed here stay with the official plugin.</p>
+    <p><a href="https://github.com/sertacdincel-byte/rider-plastic-log#readme">Documentation</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-plastic-log/blob/main/README.tr.md">T&uuml;rk&ccedil;e</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-plastic-log/issues">Report an issue</a></p>
   ]]></description>
   <change-notes><![CDATA[
+    <p><b>0.5.1</b></p>
+    <ul>
+      <li>New plugin icon, in the same style as the other Bytelab plugins.</li>
+      <li>Clearer description, with links to the documentation.</li>
+    </ul>
     <p><b>0.5.0</b></p>
     <ul>
       <li>Fetch reads the newest history from the server; the branch button shows how many changesets are not in the workspace yet.</li>

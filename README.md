@@ -1,98 +1,122 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="src/plugin/resources/META-INF/pluginIcon_dark.svg">
+  <img src="src/plugin/resources/META-INF/pluginIcon.svg" width="96" height="96" alt="Plastic Log icon">
+</picture>
+
 # Plastic Log
 
-[Türkçe](README.tr.md)
+**Work with Unity Version Control (Plastic SCM) in Rider the way you work with Git.**
 
-Makes a Unity Version Control (Plastic SCM) project look and work like a Git project in Rider:
+[![Latest release](https://img.shields.io/github/v/release/sertacdincel-byte/rider-plastic-log?label=release&color=3574F0)](https://github.com/sertacdincel-byte/rider-plastic-log/releases/latest) ![Rider 2026.3+](https://img.shields.io/badge/Rider-2026.3%2B-6C707E)
 
-- **Log**: commit graph, branch/user/date/text/path filters, the files of a changeset and their diffs.
-- **Show History** of a file or folder in Rider's own tabs, through renames, with "Compare Versions" and "Compare with Local".
-- **Commit** tab: tick files, write the message, commit, instead of the old check-in dialog.
-- **Branches**: a tree beside the Log, a button with the current branch in the main toolbar, switching and new branches.
-- **Fetch** and **Update Project**, with the number of incoming changesets on the branch button.
-- **Merge, Cherry-Pick, Revert, labels and shelves** from the right-click menus, with Rider's own window for conflicts.
+<b>English</b> · <a href="README.tr.md">Türkçe</a>
 
-It works next to the official Unity Version Control plugin and needs it. Local changes, undo and everything not listed here stay with the official plugin.
+[Install](#install) · [Usage](#usage) · [Troubleshooting](#troubleshooting) · [Changelog](CHANGELOG.md)
+
+</div>
+
+## What it does
+
+Rider has excellent tools for Git: the Log, the Commit tab, the branch tree. This plugin gives them to Unity Version Control projects too. It works next to the official Unity Version Control plugin and needs it; local changes, undo and everything not listed here stay with the official plugin.
+
+## Features
+
+| Feature | What you get |
+|---|---|
+| **Log** | Commit graph with branch, user, date, text and path filters, and the files and diffs of each changeset |
+| **Show History** | The history of a file or folder, followed through renames |
+| **Commit tab** | Tick files, write the message, commit |
+| **Branches** | A tree beside the Log and a button in the toolbar, to switch and create branches |
+| **Fetch and Update Project** | `↓3` on the branch button means three changesets are not in your workspace yet |
+| **Merge and more** | Merge, cherry-pick, revert, labels and shelves, with Rider's own window for conflicts |
+
+## Requirements
+
+| What | Version or detail |
+|---|---|
+| **Rider** | 2026.3 (build 263) or later |
+| **Official plugin** | **Unity Version Control**, from the Marketplace |
+| **Client** | `cm`, which comes with Unity Version Control |
+| **OS** | Tested on Windows only |
 
 ## Install
 
-Needs Rider 2026.3 (build 263) or later, the official **Unity Version Control** plugin (Marketplace) and the `cm` client that comes with Unity Version Control. Tested on Windows only.
+### Recommended: from the plugin repository
 
-### From the plugin repository (recommended)
+Set it up once, and updates arrive through Rider by themselves.
 
-Updates arrive automatically through the IDE.
+1. In Rider, open **Settings → Plugins**, click the **⚙** icon at the top and choose **Manage Plugin Repositories…**
+2. Press **+**, paste this address and press **OK**:
 
-1. Rider → **Settings → Plugins → ⚙ → Manage Plugin Repositories… → +**, then add:
    ```
    https://github.com/sertacdincel-byte/rider-plastic-log/releases/latest/download/updatePlugins.xml
    ```
-2. Search for *Plastic Log* in the **Marketplace** tab → **Install** → restart Rider.
-3. Map the workspace to "Unity Version Control" under **Settings → Version Control → Directory Mappings**, if it is not yet.
 
-### From disk
+3. In the **Marketplace** tab, search for **Plastic Log** and press **Install**.
+4. Restart Rider.
 
-1. Download `PlasticLog-<version>.zip` from [Releases](https://github.com/sertacdincel-byte/rider-plastic-log/releases). Do not unzip it.
-2. **Settings → Plugins → ⚙ → Install Plugin from Disk…** → pick the zip → restart.
+**Does it work?** Open the **Log**: it should show the changesets of your workspace. If it does not, map the project folder to "Unity Version Control" under **Settings → Version Control → Directory Mappings**.
 
-Updates do not arrive automatically this way.
+<details>
+<summary><b>Install from a zip file</b></summary>
+
+<br>
+
+1. Download `PlasticLog-<version>.zip` from the [latest release](https://github.com/sertacdincel-byte/rider-plastic-log/releases/latest). Do not unzip it.
+2. Choose **Settings → Plugins → ⚙ → Install Plugin from Disk…** and pick the zip.
+3. Restart Rider.
+
+Updates do not arrive by themselves this way.
+
+</details>
+
+<details>
+<summary><b>Uninstall</b></summary>
+
+<br>
+
+**Settings → Plugins → Installed → Plastic Log → Uninstall**, then restart Rider.
+
+</details>
+
+## Usage
+
+| To do this | Go here |
+|---|---|
+| Switch, create or merge a branch | Right-click it in the tree beside the Log, or use the branch button in the toolbar |
+| Branch, cherry-pick, revert or label a changeset | Right-click it in the Log |
+| Commit | The **Commit** tab |
+| Get the newest changes | **Update Project** in the toolbar |
+| Only refresh the history | **Fetch**, in the branch button's list or the Unity Version Control menu |
+| Shelve changes | Right-click them in the Commit tab → **Shelve on Server...** |
+| Bring back a shelve, resolve conflicts, abort a merge | The Unity Version Control menu |
 
 ## Good to know
 
-- The Log shows changeset 1873 as `00001873`. "Go to" takes `00001873` or the full name of a branch or label, not `1873`: Rider only looks for the start of a hash there. The text filter takes `1873` and `cs:1873`.
-- A changeset without a comment shows "Merge X into Y", "Cherry-pick cs:N from X", "Revert cs:N" or "(no comment)"; Plastic itself stores nothing there.
-- Cherry-picks are not lines in the graph, as in Git, but the path filter finds them. A merge that only took a file over is not part of that file's history, also as in Git.
-- The history of a file that was renamed, or lies in a renamed folder, takes longer the first time: only the changesets themselves tell what it was called.
-- Downloaded history and file contents are kept in Rider's system folder under `plastic-log`, 1 GB at most.
+- **A commit goes straight to the server.** There is no push, no amend and no committing of single lines, because Plastic has none of them.
+- **Merge, cherry-pick and revert are not committed automatically.** The result waits in a change list of its own. Finish or abort one before you start the next.
+- **Update Project keeps your changes.** If a file changed on both sides, you are asked first; yours is shelved, the workspace is updated and the shelve is merged back. If both changed the same place, the shelve stays on the server as a safety copy until you delete it.
+- **Use Update Project, not "Update Workspace"** of the official plugin, which does not have these safeguards.
+- Plastic does not switch branches while something is added, moved, deleted or checked out. Commit, undo or shelve it first. Edited files stay in place.
+- The Log shows changeset 1873 as `00001873`. "Go to" needs that form; the text filter also takes `1873`.
+- The history of a renamed file takes longer the first time.
 
-## The Commit tab
+More about the exact behaviour is in the [development notes](docs/DEVELOPMENT.md#behaviour-in-detail).
 
-- A check-in goes straight to the server. There is no push, no amend and no committing of single lines: Plastic has none of them.
-- Only ticked files go in. `cm` takes everything below a folder it is given, so a folder is left out of the command when something inside it is not ticked, and the check-in is refused when that is not possible. If a file still went in unticked, the commit notification names it.
-- `CommitTab` replaces the class behind "Unity Version Control" with `CommitTabVcs`, a subclass of the official one, before the first project opens. When a future version of the official plugin does not fit, `idea.log` says so and the old check-in dialog returns.
-- `PlasticCheckin` runs `cm add` and `cm checkin` itself. The official code adds new files only after it has returned, so a check-in right after it misses them, and it cannot check in files that were deleted or moved outside Rider.
-- `Cm` refuses every command except the reading ones and those the plugin needs: `add`, `checkin`, `switch`, `undo`, `update --dontmerge`, `merge` inside the workspace, and creating branches, labels and shelves and deleting shelves.
+## Troubleshooting
 
-## Branches
+| Symptom | What to do |
+|---|---|
+| The Log is empty or missing | Map the project folder to "Unity Version Control" under **Settings → Version Control → Directory Mappings**. |
+| The old check-in dialog opens instead of the Commit tab | The installed version of the official plugin does not fit. `idea.log` says why. |
+| A branch switch, merge or update is refused | The message names the files in the way. Commit, undo or shelve them and try again. |
+| No branch tree beside the Log | In a project that also has Git roots, Git's own tree stays there. |
+| *Plastic Log* is not in the Marketplace tab | Check the address under **Manage Plugin Repositories…**, and that your computer can reach github.com. |
 
-- Double click or Enter in the tree shows only that branch in the Log. The right-click menu switches, creates a branch, or marks a favorite. "New Branch from This Changeset" is in the menu of a commit in the Log.
-- A new branch from the toolbar starts at the loaded changeset, so edited files can come along; one from the tree starts at the head of the selected branch.
-- Edited and unversioned files stay in place when switching. Unlike Git, Plastic does not switch while something is added, moved, deleted or checked out; commit, undo or shelve it first.
-- `Branches.obstacles` checks this before `cm switch` runs and names the files. That is necessary: cm brings back files deleted or moved by hand without a word, and leaves an edited file at its old revision when the other branch has a newer one; it then cannot be checked in.
-- A file that was only saved again, without a change, is no obstacle: it is compared by content. Unity does that to hundreds of files, and the Commit tab lists them as changed.
-- `BranchLog` steps aside in a project that also has Git roots; Git's own tree stays there. If the tree cannot be made, `idea.log` says so and the plain Log appears.
+Still stuck? Open **Help → Show Log in Explorer**, search `idea.log` for `com.bytelab.plasticlog` and [open an issue](https://github.com/sertacdincel-byte/rider-plastic-log/issues).
 
-## Fetch and Update Project
+## Development
 
-- Plastic has no local copy of the history, so there is nothing like Git's fetch and no push. "Fetch" reads the history from the server into the Log; no file changes. "Update Project" is Git's pull: it brings the workspace to the newest changeset of its branch.
-- Both are in the list of the branch button and beside the branch tree. Fetch is also in the Unity Version Control menu, Update Project in the main toolbar and on Rider's own shortcut. `↓3` on the branch button means three changesets are not in the workspace yet, as of the last time the Log was read.
-- Local changes stay. Files changed on both sides are named first; if you agree they are shelved, the workspace is updated, and they are merged back, with Rider's window where both sides changed the same place. In that case the shelve stays on the server as a safety copy until you delete it.
-- An update is refused, and nothing is touched, when something was deleted or moved by hand, an unversioned file is where a new one would go, or a file edited here was deleted on the server.
-- `cm update` always runs with `--dontmerge`. Without it cm waits for its own merge window on a conflict, and when that is closed it leaves a workspace that claims to be up to date but lacks the other side's change; a check-in would then undo their work. "Update Workspace" of the official plugin is not changed by this plugin.
-
-## Merge, cherry-pick, revert, labels, shelves
-
-- Merge: right-click a branch in the tree. Cherry-Pick, Revert Changeset and New Label: right-click a commit in the Log. Shelve on Server: right-click changes in the Commit tab. Shelves on Server, Resolve Conflicts and Abort Merge: the Unity Version Control menu.
-- **Nothing is checked in automatically.** The result waits in a change list of its own with a prepared message, beside your other edits. Plastic wants all changes of a merge in one check-in; unrelated edits may stay out.
-- One merge at a time, and one changeset per cherry-pick: each has to be committed or aborted before the next. The workspace has to be on a branch and at its newest changeset.
-- Before anything is changed, a preview tells which files would be touched. If one of them is edited here, or an unversioned file is in the way, the merge is refused and the files are named. A file that was only saved again does not count.
-- Text conflicts open in Rider's three-pane window; for binary files choose a side. When a shelve is brought back, cm keeps the local version of a binary file without a word; the plugin shows these as conflicts too. When the same item was added, moved or deleted on both sides, one choice, mine or theirs, holds for all of them.
-- Plastic remembers what was merged. Changes that were merged once and then reverted do not come in again with a second merge.
-- The official plugin cannot read the local changes while a conflict is open and would show none; `ConflictChanges` lists them during that time.
-- cm refuses a merge beside local edits unless `MergeWithPendingChanges` is on. The plugin does not touch your `client.conf`: it hands that one command a copy with the option on and without sign-in data.
-- Shelving takes the files out of the workspace only after the shelve on the server was compared with them. Bringing a shelve back is a merge like the others; the shelve stays until it is deleted.
-- `cm label create` moves a label that already exists without a word, so names are looked up first.
-
-## Build
-
-```powershell
-./build.ps1      # run the tests, build build/distributions/PlasticLog-<ver>.zip
-./release.ps1    # GitHub release with the zip and updatePlugins.xml
-```
-
-The build compiles with Rider's own JBR against its `lib` folder, without Gradle, and needs the official plugin installed. `release.ps1` takes the version from `plugin.xml` and the notes from `CHANGELOG.md`; it stops on uncommitted changes or an existing tag.
-
-## Checks
-
-`./build.ps1` runs the core tests, checks the module dependencies and lets a separate, windowless Rider load the plugin.
-
-- `-Workspace <Plastic workspace>` also compares the core, the Log provider and the file history with a real workspace; that only reads.
-- `-TestWorkspace <workspace>` also goes through the Commit tab's steps, Show History, branches, merges and shelves inside the separate Rider, and draws the Log to `build/rider/log.png`. `-TestPart commit`, `history`, `branches`, `merges`, `shelves`, `menus` or `updates` runs one part; the last four only run when named. **It checks in, merges and creates branches, labels and shelves**, so it only accepts a repository named `plasticlog-test-...` on the `local` server, with an empty `probe.sln` in the workspace. The history check expects the renames made by hand in `plasticlog-test-20261226` and fails in any other repository.
+Building, releasing and how the code works: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). What changed in each version: [CHANGELOG.md](CHANGELOG.md).
