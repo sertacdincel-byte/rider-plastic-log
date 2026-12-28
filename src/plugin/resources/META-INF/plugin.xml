@@ -1,8 +1,8 @@
 <idea-plugin url="https://github.com/sertacdincel-byte/rider-plastic-log" require-restart="true">
   <id>com.bytelab.plasticlog</id>
   <name>Plastic Log</name>
-  <version>0.5.1</version>
-  <vendor>Bytelab</vendor>
+  <version>0.5.2</version>
+  <vendor>BYTE</vendor>
   <description><![CDATA[
     <p>Work with Unity Version Control (Plastic SCM) in Rider the way you work with Git: Log, history, Commit tab, branches, merge, shelves, fetch and update.</p>
     <ul>
@@ -18,9 +18,13 @@
     <p><a href="https://github.com/sertacdincel-byte/rider-plastic-log#readme">Documentation</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-plastic-log/blob/main/README.tr.md">T&uuml;rk&ccedil;e</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-plastic-log/issues">Report an issue</a></p>
   ]]></description>
   <change-notes><![CDATA[
+    <p><b>0.5.2</b></p>
+    <ul>
+      <li>The vendor is now shown as BYTE.</li>
+    </ul>
     <p><b>0.5.1</b></p>
     <ul>
-      <li>New plugin icon, in the same style as the other Bytelab plugins.</li>
+      <li>New plugin icon, in the same style as the other BYTE plugins.</li>
       <li>Clearer description, with links to the documentation.</li>
     </ul>
     <p><b>0.5.0</b></p>

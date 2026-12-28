@@ -2,7 +2,7 @@
   <id>com.bytelab.plasticlog.probe</id>
   <name>Plastic Log Probe</name>
   <version>1</version>
-  <vendor>Bytelab</vendor>
+  <vendor>BYTE</vendor>
   <description>Tries Plastic Log inside a windowless Rider. Never part of the distribution.</description>
   <idea-version since-build="263"/>
   <dependencies>

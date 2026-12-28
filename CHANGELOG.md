@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2 — 2026-12-28
+
+- The vendor is now shown as BYTE.
+
 ## 0.5.1 — 2026-12-28
 
 - New plugin icon, in the same style as the other Bytelab plugins.
