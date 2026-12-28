@@ -39,7 +39,7 @@ function Invoke-Javac([string]$Sources, [string]$Out, [string]$Classpath, [strin
 }
 Invoke-Javac 'src\main\java' $classes '' @('-Xlint:all')
 Invoke-Javac 'src\test\java' $tests $classes @('-Xlint:all')
-& $java -cp "$classes;$tests" com.bytelab.plasticlog.core.CoreTest
+& $java -cp "$classes;$tests" com.byteplugins.plasticlog.core.CoreTest
 if ($LASTEXITCODE) { throw 'core tests failed' }
 Invoke-Javac 'src\plugin\java' $plugin "$classes;$ide" @('-nowarn', '-proc:none')
 Copy-Item (Join-Path $root 'src\plugin\resources\*') $plugin -Recurse
@@ -62,9 +62,9 @@ if ($Jdeps) {
 if ($Workspace) {
     Invoke-Javac 'src\check\java' $checks "$classes;$plugin;$ide" @('-nowarn', '-proc:none')
     $temp = (New-Item -ItemType Directory -Force (Join-Path $build 'temp')).FullName
-    & $java "-Djava.io.tmpdir=$temp" -cp $classes com.bytelab.plasticlog.core.Cli $Workspace 12
+    & $java "-Djava.io.tmpdir=$temp" -cp $classes com.byteplugins.plasticlog.core.Cli $Workspace 12
     if ($LASTEXITCODE) { throw 'the core found problems in the workspace' }
-    & $java "-Djava.io.tmpdir=$temp" -cp "$classes;$plugin;$checks;$ide" com.bytelab.plasticlog.ProviderCheck $Workspace
+    & $java "-Djava.io.tmpdir=$temp" -cp "$classes;$plugin;$checks;$ide" com.byteplugins.plasticlog.ProviderCheck $Workspace
     if ($LASTEXITCODE) { throw 'the Log provider found problems in the workspace' }
 }
 
@@ -97,7 +97,7 @@ $base = $iso.Replace('\', '/')
 $env:RIDER_PROPERTIES = $properties
 try { Start-Process (Join-Path $RiderHome 'bin\rider.exe') -ArgumentList 'listBundledPlugins', "`"$iso\bundled.txt`"" -Wait } finally { $env:RIDER_PROPERTIES = $null }
 $log = Get-Content (Join-Path $iso 'log\idea.log') -Encoding UTF8
-$log | Select-String 'com\.bytelab\.plasticlog.*(isn.t loaded|not visible|depends on)' | Select-Object -First 3 | ForEach-Object { Write-Warning $_.Line }
+$log | Select-String 'com\.byte(plugins)?\.plasticlog.*(isn.t loaded|not visible|depends on)' | Select-Object -First 3 | ForEach-Object { Write-Warning $_.Line }
 if (-not ($log | Select-String 'Loaded custom plugins:.*Plastic Log')) { throw 'Rider did not load the plugin' }
 Write-Host 'Rider loads the plugin'
 

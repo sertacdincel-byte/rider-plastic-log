@@ -57,6 +57,8 @@ Set it up once, and updates arrive through Rider by themselves.
 3. In the **Marketplace** tab, search for **Plastic Log** and press **Install**.
 4. Restart Rider.
 
+**Have a version older than 0.6.0?** Rider does not update it by itself, because 0.6.0 has a new plugin id. Follow the steps above once; the new version takes the place of the old one.
+
 **Does it work?** Open the **Log**: it should show the changesets of your workspace. If it does not, map the project folder to "Unity Version Control" under **Settings → Version Control → Directory Mappings**.
 
 <details>
@@ -115,7 +117,7 @@ More about the exact behaviour is in the [development notes](docs/DEVELOPMENT.md
 | No branch tree beside the Log | In a project that also has Git roots, Git's own tree stays there. |
 | *Plastic Log* is not in the Marketplace tab | Check the address under **Manage Plugin Repositories…**, and that your computer can reach github.com. |
 
-Still stuck? Open **Help → Show Log in Explorer**, search `idea.log` for `com.bytelab.plasticlog` and [open an issue](https://github.com/sertacdincel-byte/rider-plastic-log/issues).
+Still stuck? Open **Help → Show Log in Explorer**, search `idea.log` for `plasticlog` and [open an issue](https://github.com/sertacdincel-byte/rider-plastic-log/issues).
 
 ## Development
 

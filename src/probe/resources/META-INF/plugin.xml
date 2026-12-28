@@ -1,5 +1,5 @@
 <idea-plugin>
-  <id>com.bytelab.plasticlog.probe</id>
+  <id>com.byte.plasticlog.probe</id>
   <name>Plastic Log Probe</name>
   <version>1</version>
   <vendor>BYTE</vendor>
@@ -8,7 +8,7 @@
   <dependencies>
     <plugin id="com.intellij.modules.platform"/>
     <plugin id="com.unity.versioncontrol"/>
-    <plugin id="com.bytelab.plasticlog"/>
+    <plugin id="com.byte.plasticlog"/>
     <module name="intellij.platform.vcs"/>
     <module name="intellij.platform.vcs.core"/>
     <module name="intellij.platform.vcs.shared"/>
@@ -18,6 +18,6 @@
     <module name="intellij.platform.vcs.log.impl"/>
   </dependencies>
   <extensions defaultExtensionNs="com.intellij">
-    <appStarter id="plasticlogProbe" implementation="com.bytelab.plasticlog.probe.Probe"/>
+    <appStarter id="plasticlogProbe" implementation="com.byteplugins.plasticlog.probe.Probe"/>
   </extensions>
 </idea-plugin>

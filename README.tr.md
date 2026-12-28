@@ -57,6 +57,8 @@ Bir kez kur, güncellemeler Rider üzerinden kendiliğinden gelsin.
 3. **Marketplace** sekmesinde **Plastic Log** ara ve **Install**'a bas.
 4. Rider'ı yeniden başlat.
 
+**0.6.0'dan eski bir sürüm mü kurulu?** 0.6.0 yeni bir eklenti kimliği taşıdığı için Rider onu kendiliğinden güncellemez. Yukarıdaki adımları bir kez uygula, yeni sürüm eskisinin yerine geçer.
+
 **Çalışıyor mu?** **Log**'u aç: çalışma alanının changeset'leri görünmeli. Görünmüyorsa **Settings → Version Control → Directory Mappings** altında proje klasörünü "Unity Version Control"e bağla.
 
 <details>
@@ -115,7 +117,7 @@ Davranışın ayrıntıları [geliştirme notlarında](docs/DEVELOPMENT.md#behav
 | Log'un yanında branch ağacı yok | Projede Git kökleri de varsa orada Git'in kendi ağacı kalır. |
 | *Plastic Log* Marketplace sekmesinde çıkmıyor | **Manage Plugin Repositories…** altındaki adresi ve bilgisayarının github.com'a erişebildiğini kontrol et. |
 
-Çözülmedi mi? **Help → Show Log in Explorer** ile `idea.log`'u aç, `com.bytelab.plasticlog` ara ve [bir issue aç](https://github.com/sertacdincel-byte/rider-plastic-log/issues).
+Çözülmedi mi? **Help → Show Log in Explorer** ile `idea.log`'u aç, `plasticlog` ara ve [bir issue aç](https://github.com/sertacdincel-byte/rider-plastic-log/issues).
 
 ## Geliştirme
 

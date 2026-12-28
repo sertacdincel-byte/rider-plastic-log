@@ -1,7 +1,7 @@
 <idea-plugin url="https://github.com/sertacdincel-byte/rider-plastic-log" require-restart="true">
-  <id>com.bytelab.plasticlog</id>
+  <id>com.byte.plasticlog</id>
   <name>Plastic Log</name>
-  <version>0.5.2</version>
+  <version>0.6.0</version>
   <vendor>BYTE</vendor>
   <description><![CDATA[
     <p>Work with Unity Version Control (Plastic SCM) in Rider the way you work with Git: Log, history, Commit tab, branches, merge, shelves, fetch and update.</p>
@@ -18,6 +18,10 @@
     <p><a href="https://github.com/sertacdincel-byte/rider-plastic-log#readme">Documentation</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-plastic-log/blob/main/README.tr.md">T&uuml;rk&ccedil;e</a> &middot; <a href="https://github.com/sertacdincel-byte/rider-plastic-log/issues">Report an issue</a></p>
   ]]></description>
   <change-notes><![CDATA[
+    <p><b>0.6.0</b></p>
+    <ul>
+      <li>New plugin id, under the BYTE name. Rider sees this version as a new plugin and does not offer it as an update: install it once, then restart Rider. It takes the place of the older version.</li>
+    </ul>
     <p><b>0.5.2</b></p>
     <ul>
       <li>The vendor is now shown as BYTE.</li>
@@ -68,50 +72,50 @@
     <module name="intellij.platform.vcs.dvcs.impl"/>
   </dependencies>
   <extensions defaultExtensionNs="com.intellij">
-    <logProvider implementation="com.bytelab.plasticlog.PlasticLogProvider"/>
-    <customVcsLogUiFactoryProvider implementation="com.bytelab.plasticlog.BranchLog"/>
-    <cherryPicker implementation="com.bytelab.plasticlog.PlasticCherryPicker"/>
-    <vcsLogFileHistoryHandler implementation="com.bytelab.plasticlog.PlasticHistoryHandler"/>
+    <logProvider implementation="com.byteplugins.plasticlog.PlasticLogProvider"/>
+    <customVcsLogUiFactoryProvider implementation="com.byteplugins.plasticlog.BranchLog"/>
+    <cherryPicker implementation="com.byteplugins.plasticlog.PlasticCherryPicker"/>
+    <vcsLogFileHistoryHandler implementation="com.byteplugins.plasticlog.PlasticHistoryHandler"/>
   </extensions>
   <actions>
-    <action id="PlasticLog.BranchWidget" class="com.bytelab.plasticlog.BranchActions$Widget" text="Plastic Branches" description="Switch branches or create one">
+    <action id="PlasticLog.BranchWidget" class="com.byteplugins.plasticlog.BranchActions$Widget" text="Plastic Branches" description="Switch branches or create one">
       <add-to-group group-id="MainToolbarVCSGroup" anchor="last"/>
     </action>
-    <action id="PlasticLog.Update" class="com.bytelab.plasticlog.BranchActions$Update" text="Update Project" description="Bring the workspace to the newest changeset of its branch" icon="AllIcons.Actions.CheckOut" use-shortcut-of="Vcs.UpdateProject">
+    <action id="PlasticLog.Update" class="com.byteplugins.plasticlog.BranchActions$Update" text="Update Project" description="Bring the workspace to the newest changeset of its branch" icon="AllIcons.Actions.CheckOut" use-shortcut-of="Vcs.UpdateProject">
       <add-to-group group-id="MainToolbarVCSGroup" anchor="last"/>
     </action>
-    <action id="PlasticLog.Fetch" class="com.bytelab.plasticlog.BranchActions$Fetch" text="Fetch" description="Read the newest history from the server without changing any file" icon="AllIcons.Vcs.Fetch">
+    <action id="PlasticLog.Fetch" class="com.byteplugins.plasticlog.BranchActions$Fetch" text="Fetch" description="Read the newest history from the server without changing any file" icon="AllIcons.Vcs.Fetch">
       <add-to-group group-id="Plastic.Menu" anchor="first"/>
     </action>
-    <action id="PlasticLog.NewBranch" class="com.bytelab.plasticlog.BranchActions$Create" text="New Branch..." icon="AllIcons.General.Add">
+    <action id="PlasticLog.NewBranch" class="com.byteplugins.plasticlog.BranchActions$Create" text="New Branch..." icon="AllIcons.General.Add">
       <add-to-group group-id="Plastic.Menu" anchor="first"/>
     </action>
-    <action id="PlasticLog.Branches" class="com.bytelab.plasticlog.BranchActions$Popup" text="Branches..." icon="AllIcons.Vcs.Branch" use-shortcut-of="Git.Branches">
+    <action id="PlasticLog.Branches" class="com.byteplugins.plasticlog.BranchActions$Popup" text="Branches..." icon="AllIcons.Vcs.Branch" use-shortcut-of="Git.Branches">
       <add-to-group group-id="Plastic.Menu" anchor="first"/>
     </action>
-    <action id="PlasticLog.NewBranchFromCommit" class="com.bytelab.plasticlog.BranchActions$CreateFromCommit" text="New Branch from This Changeset..." icon="AllIcons.Vcs.Branch">
+    <action id="PlasticLog.NewBranchFromCommit" class="com.byteplugins.plasticlog.BranchActions$CreateFromCommit" text="New Branch from This Changeset..." icon="AllIcons.Vcs.Branch">
       <add-to-group group-id="Vcs.Log.ContextMenu" anchor="last"/>
     </action>
-    <action id="PlasticLog.Revert" class="com.bytelab.plasticlog.MergeActions$Revert" text="Revert Changeset" description="Bring the opposite of this changeset into the workspace" icon="AllIcons.Actions.Rollback">
+    <action id="PlasticLog.Revert" class="com.byteplugins.plasticlog.MergeActions$Revert" text="Revert Changeset" description="Bring the opposite of this changeset into the workspace" icon="AllIcons.Actions.Rollback">
       <add-to-group group-id="Vcs.Log.ContextMenu" anchor="last"/>
     </action>
-    <action id="PlasticLog.NewLabel" class="com.bytelab.plasticlog.MergeActions$Label" text="New Label..." description="Give this changeset a label" icon="AllIcons.Nodes.Tag">
+    <action id="PlasticLog.NewLabel" class="com.byteplugins.plasticlog.MergeActions$Label" text="New Label..." description="Give this changeset a label" icon="AllIcons.Nodes.Tag">
       <add-to-group group-id="Vcs.Log.ContextMenu" anchor="last"/>
     </action>
-    <action id="PlasticLog.ResolveConflicts" class="com.bytelab.plasticlog.MergeActions$Resolve" text="Resolve Conflicts..." description="Open the files of the running merge that are still in conflict">
+    <action id="PlasticLog.ResolveConflicts" class="com.byteplugins.plasticlog.MergeActions$Resolve" text="Resolve Conflicts..." description="Open the files of the running merge that are still in conflict">
       <add-to-group group-id="Plastic.Menu" anchor="last"/>
     </action>
-    <action id="PlasticLog.AbortMerge" class="com.bytelab.plasticlog.MergeActions$Abort" text="Abort Merge..." description="Take the running merge, cherry-pick or revert out of the workspace">
+    <action id="PlasticLog.AbortMerge" class="com.byteplugins.plasticlog.MergeActions$Abort" text="Abort Merge..." description="Take the running merge, cherry-pick or revert out of the workspace">
       <add-to-group group-id="Plastic.Menu" anchor="last"/>
     </action>
-    <action id="PlasticLog.Shelves" class="com.bytelab.plasticlog.MergeActions$ShelveList" text="Shelves on Server..." description="Bring back or delete shelved changes">
+    <action id="PlasticLog.Shelves" class="com.byteplugins.plasticlog.MergeActions$ShelveList" text="Shelves on Server..." description="Bring back or delete shelved changes">
       <add-to-group group-id="Plastic.Menu" anchor="last"/>
     </action>
-    <action id="PlasticLog.Shelve" class="com.bytelab.plasticlog.MergeActions$Shelve" text="Shelve on Server..." description="Keep the selected changes on the Plastic server and take them out of the workspace">
+    <action id="PlasticLog.Shelve" class="com.byteplugins.plasticlog.MergeActions$Shelve" text="Shelve on Server..." description="Keep the selected changes on the Plastic server and take them out of the workspace">
       <add-to-group group-id="ChangesViewPopupMenu" anchor="last"/>
     </action>
   </actions>
   <applicationListeners>
-    <listener class="com.bytelab.plasticlog.CommitTab" topic="com.intellij.ide.AppLifecycleListener"/>
+    <listener class="com.byteplugins.plasticlog.CommitTab" topic="com.intellij.ide.AppLifecycleListener"/>
   </applicationListeners>
 </idea-plugin>
